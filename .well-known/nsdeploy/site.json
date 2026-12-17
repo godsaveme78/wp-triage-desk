@@ -1,0 +1,7 @@
+{
+  "name": "WP Triage Desk",
+  "description": "Open agentic website that triages WordPress problems in the visitor's browser. Discovery metadata only; the executable network is declared in ../../agent-manifest.json.",
+  "networks": [
+    { "name": "wp_triage", "front_man": "wp_triage_front", "manifest": "../../agent-manifest.json" }
+  ]
+}

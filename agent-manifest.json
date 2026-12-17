@@ -1,0 +1,79 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_site_state",
+      "add_finding",
+      "set_plan",
+      "create_ticket"
+    ],
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "wp_triage_front",
+    "network": "wp_triage",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host. Cross-site shared site actions are not offered; peer runtimes run the published agents locally."
+  },
+  "allowed_peers": [],
+  "brand": "WP Triage Desk",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "wp_triage",
+          "wp_triage_front"
+        ],
+        "front_man": "wp_triage_front",
+        "network": "wp_triage",
+        "url": "wp_triage"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Triages a broken, hacked, slow or locked-out WordPress site in the visitor's browser, builds a prioritised recovery plan on the page, estimates effort in published USD bands, and drafts a developer-ready ticket. Callable by other agentic websites.",
+      "front_man": "wp_triage_front",
+      "hocon": "./wp_triage.network.json",
+      "name": "wp_triage",
+      "sample_queries": [
+        "My WordPress site shows a white screen after an update. What do I do first?",
+        "Visitors get redirected to a spam site. Is my site hacked?",
+        "My WooCommerce checkout is slow and orders are failing.",
+        "I am locked out of wp-admin. Build me a recovery plan and a ticket."
+      ],
+      "tags": [
+        "agentified-website",
+        "wordpress",
+        "support",
+        "triage"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "No peer is contacted by default. A visitor may explicitly load a peer network by URL; the runtime asks for consent, naming the origin, before any fetch, and the visitor's key is never sent to the peer."
+  },
+  "theme": {
+    "primary": "#0f5e4d"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP Triage Desk — an open agentic website for broken WordPress sites</title>
+<meta name="description" content="A browser-run agent network that triages a broken, hacked, slow or locked-out WordPress site, builds a recovery plan on the page, and drafts a developer-ready ticket.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open agentic website · runs in your browser · your key, your model</p>
+  <h1>WP Triage Desk</h1>
+  <p class="lede">Your WordPress site is down, hacked, slow or locking you out. Five agents triage the first hour with you, build a prioritised recovery plan on this page, estimate the fix in published price bands, and draft a ticket a human developer can act on. No login to your site. No passwords asked. Ever.</p>
+  <div class="hero-meta">
+    <span>Network: <code>wp_triage</code></span>
+    <span>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a></span>
+    <span>Definition: <a href="./wp_triage.network.json">wp_triage.network.json</a></span>
+    <span id="conformance-badge">Checking conformance…</span>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="symptoms-h">
+    <h2 id="symptoms-h">1 · What is happening?</h2>
+    <div id="symptoms" class="chips"></div>
+    <label class="field">Describe it in your own words
+      <textarea id="request" rows="3" placeholder="e.g. Since yesterday visitors get redirected to a spam site, and there is an admin user I don't recognise."></textarea>
+    </label>
+    <div class="row">
+      <button id="run-offline" class="primary">Triage now (offline rules, no key)</button>
+      <button id="run-live">Run live agent network (BYOK)</button>
+    </div>
+    <p class="hint">Offline mode uses deterministic rules and the same on-page plan actions — it is not an LLM and says so. Live mode runs the published agent network in your browser with your own provider key.</p>
+    <div id="chat" class="chat" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="plan-h">
+    <h2 id="plan-h">2 · Recovery plan board</h2>
+    <p class="hint">Agents write here through registered site actions (<code>add_finding</code>, <code>set_plan</code>). Writes ask for your confirmation first.</p>
+    <ol id="plan" class="plan"><li class="empty">No findings yet. Run a triage above.</li></ol>
+    <p id="estimate" class="estimate"></p>
+    <div class="row">
+      <button id="make-ticket">Draft developer ticket</button>
+      <button id="clear-plan">Clear plan</button>
+    </div>
+    <textarea id="ticket" rows="10" readonly placeholder="Your developer-ready ticket will appear here. Copy it into email, WhatsApp or your freelancer platform."></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="byok-h">
+    <h2 id="byok-h">3 · AI model settings (BYOK)</h2>
+    <p class="hint">Your key stays in this browser (localStorage on this origin), is sent only to the router you choose, and is never sent to a peer site or written into the agent network. Delete it any time.</p>
+    <label class="field">Router base URL <input id="router-url" value="https://api.otari.ai/api/v1"></label>
+    <label class="field">Model <input id="router-model" value="alibaba/qwen3.8-flash"></label>
+    <label class="field">API key <input id="router-key" type="password" autocomplete="off" placeholder="Paste your Otari / OpenRouter / OpenAI-compatible key"></label>
+    <div class="row"><button id="save-key">Save in this browser</button><button id="delete-key">Delete saved key</button></div>
+    <p id="key-status" class="hint"></p>
+  </section>
+
+  <section class="card" aria-labelledby="peer-h">
+    <h2 id="peer-h">4 · Call another agentic website</h2>
+    <p class="hint">Paste a peer network URL (<code>https://example.com/their_network</code>). The runtime names the origin and asks your consent before fetching anything, validates the manifest and network, then runs the peer's front agent here, on your key. The peer never receives your key.</p>
+    <label class="field">Peer network URL <input id="peer-url" placeholder="https://partner.example/partner_network"></label>
+    <label class="field">Ask the peer <input id="peer-request" placeholder="What do you offer, and how do I book?"></label>
+    <button id="run-peer">Load peer (with consent) and ask</button>
+    <div id="peer-out" class="chat" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="check-h">
+    <h2 id="check-h">5 · Conformance checker (shared tool)</h2>
+    <p class="hint">Building your own agentic website? Paste any site base URL and this page fetches its <code>agent-manifest.json</code> and network definition (CORS permitting) and reports spec problems in plain language. Free, in-browser, nothing uploaded.</p>
+    <label class="field">Site base URL <input id="check-url" placeholder="https://your-site.example/"></label>
+    <button id="run-check">Check conformance</button>
+    <ul id="check-out" class="check"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="trace-h">
+    <h2 id="trace-h">Execution trace</h2>
+    <p class="hint">Observable execution: agents, site actions and consent decisions. Secrets are never traced.</p>
+    <ul id="trace" class="trace"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the Open Agentic Web Challenge. The agent network is public data (<a href="./wp_triage.network.json">wp_triage.network.json</a>); other agentic websites may call <code>wp_triage</code> at this origin. Triage and planning only — this desk does not log into your site or remove malware for you.</p>
+</footer>
+
+<dialog id="confirm-dialog">
+  <h3>Confirm this write</h3>
+  <p id="confirm-text"></p>
+  <pre id="confirm-args"></pre>
+  <div class="row"><button id="confirm-yes" class="primary">Yes, do it</button><button id="confirm-no">Cancel</button></div>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
